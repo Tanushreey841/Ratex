@@ -1,0 +1,818 @@
+# MASTER PROJECT CONTEXT
+
+# Project Name
+
+**RATE-X: Adaptive Intelligent API Rate Limiting and Performance Analytics Platform**
+
+---
+
+# Project Overview
+
+RATE-X is a research-oriented API Rate Limiting Platform developed as an MCA Major Project. The platform is designed to evaluate, compare, and analyze different API Rate Limiting algorithms while introducing an **Adaptive Intelligent Rate Limiter** that dynamically changes request limits based on real-time server health.
+
+Unlike a traditional CRUD application, RATE-X serves as a complete research platform capable of traffic simulation, live monitoring, algorithm comparison, performance analytics, and experiment report generation.
+
+The project follows industry-standard software architecture, design patterns, and coding practices.
+
+---
+
+# Project Type
+
+* MCA Major Project
+* Research-Based Software Project
+* Spring Boot Backend
+* React Frontend
+* RESTful APIs
+* Java 21
+* Spring Boot 3.x
+* Redis
+* PostgreSQL (Preferred) / MySQL
+
+---
+
+# Research Problem
+
+Traditional API Rate Limiters use static request limits.
+
+Example:
+
+```
+100 Requests / Minute
+```
+
+regardless of
+
+* CPU Usage
+* Memory Usage
+* JVM Load
+* Response Time
+* Active Requests
+* Server Health
+
+This often leads to:
+
+* Server overload
+* Poor resource utilization
+* Increased latency
+* Reduced throughput
+
+---
+
+# Proposed Solution
+
+RATE-X introduces an **Adaptive Intelligent Rate Limiter**.
+
+Instead of using fixed request limits, the system continuously monitors server health and dynamically adjusts request limits.
+
+Example
+
+```
+CPU = 20%
+↓
+
+Limit = 100 Requests
+
+----------------------------
+
+CPU = 50%
+
+↓
+
+Limit = 70 Requests
+
+----------------------------
+
+CPU = 90%
+
+↓
+
+Limit = 20 Requests
+```
+
+This Adaptive Decision Engine is the primary research contribution of the project.
+
+---
+
+# Research Objectives
+
+* Study existing API Rate Limiting algorithms.
+* Compare algorithm performance under different traffic conditions.
+* Develop an Adaptive Intelligent Rate Limiter.
+* Monitor real-time server health.
+* Simulate multiple traffic patterns.
+* Compare throughput, latency, fairness, and resource utilization.
+* Generate research reports automatically.
+* Visualize algorithm behavior using an interactive dashboard.
+
+---
+
+# Technology Stack
+
+## Backend
+
+* Java 21
+* Spring Boot 3.x
+* Spring Web
+* Spring Security
+* JWT Authentication
+* Spring Data JPA
+* Spring Data Redis
+* Spring WebSocket
+* Spring Boot Actuator
+* Micrometer
+* Maven
+
+---
+
+## Frontend
+
+* React
+* TypeScript
+* Tailwind CSS
+* Shadcn UI
+* Axios
+* Chart.js / Recharts
+* Framer Motion
+
+---
+
+## Database
+
+Preferred
+
+* PostgreSQL
+
+Alternative
+
+* MySQL
+
+---
+
+## Cache
+
+Redis
+
+---
+
+## Testing
+
+* Postman
+* Apache JMeter
+
+---
+
+## Version Control
+
+* Git
+* GitHub
+
+---
+
+# Software Architecture
+
+The project follows Layered Architecture.
+
+```
+Client (React)
+
+↓
+
+REST API
+
+↓
+
+Controller
+
+↓
+
+Service
+
+↓
+
+Service Implementation
+
+↓
+
+Repository
+
+↓
+
+Database
+
+↓
+
+Redis
+```
+
+Business logic resides only inside Service Implementation classes.
+
+---
+
+# Design Patterns
+
+The project follows:
+
+* SOLID Principles
+* Clean Architecture
+* Strategy Pattern
+* Factory Pattern
+* Dependency Injection
+* Repository Pattern
+* DTO Pattern
+
+---
+
+# Final Backend Package Structure
+
+```
+com.ratex
+│
+├── adaptive
+├── algorithms
+├── analytics
+├── config
+├── constant
+├── controller
+├── dto
+│   ├── request
+│   └── response
+├── entity
+├── enums
+├── exception
+├── filter
+├── mapper
+├── model
+├── ratelimiter
+├── redis
+├── repository
+├── research
+├── scheduler
+├── security
+├── service
+│   └── impl
+├── simulation
+├── util
+└── websocket
+```
+
+---
+
+# Controller Layer
+
+* AuthController
+* DashboardController
+* MetricsController
+* PerformanceController
+* SimulationController
+* AlgorithmController
+* ReportController
+* AlertController
+* SettingsController
+* ResearchController
+* UserController
+* LogController
+
+Responsibilities
+
+* Receive HTTP Requests
+* Validate DTOs
+* Call Services
+* Return Responses
+
+No business logic should exist inside controllers.
+
+---
+
+# Service Layer
+
+Interfaces
+
+* AuthService
+* DashboardService
+* MetricsService
+* PerformanceService
+* SimulationService
+* AlgorithmService
+* AlertService
+* ReportService
+* RedisService
+* AdaptiveService
+* ResearchService
+* UserService
+* LogService
+
+Implementations
+
+* AuthServiceImpl
+* DashboardServiceImpl
+* MetricsServiceImpl
+* PerformanceServiceImpl
+* SimulationServiceImpl
+* AlgorithmServiceImpl
+* AlertServiceImpl
+* ReportServiceImpl
+* RedisServiceImpl
+* AdaptiveServiceImpl
+* ResearchServiceImpl
+* UserServiceImpl
+* LogServiceImpl
+
+Responsibilities
+
+* Business Logic
+* Data Processing
+* Validation
+* Algorithm Execution
+
+---
+
+# Repository Layer
+
+Repositories extend JpaRepository.
+
+Repositories
+
+* UserRepository
+* AlertRepository
+* AlgorithmResultRepository
+* ExperimentRepository
+* ReportRepository
+* RequestLogRepository
+* SimulationRepository
+* SystemMetricRepository
+* TrafficRecordRepository
+
+Responsibilities
+
+* Database Communication
+
+---
+
+# Entity Layer
+
+Entities
+
+* User
+* RequestLog
+* AlgorithmResult
+* Experiment
+* Simulation
+* SystemMetric
+* TrafficRecord
+* Alert
+* Report
+
+---
+
+# DTO Structure
+
+## Request DTOs
+
+* LoginRequest
+* RegisterRequest
+* AlgorithmRequest
+* SimulationRequest
+* TrafficRequest
+* SettingsRequest
+* AlertRequest
+* ReportRequest
+* ExperimentRequest
+
+---
+
+## Response DTOs
+
+* ApiResponse
+* LoginResponse
+* RegisterResponse
+* DashboardResponse
+* MetricsResponse
+* PerformanceResponse
+* SimulationResponse
+* AlgorithmResponse
+* ReportResponse
+* ExperimentResponse
+* RequestLogResponse
+* UserResponse
+* SystemHealthResponse
+
+---
+
+# Rate Limiting Algorithms
+
+The project compares six algorithms.
+
+* Fixed Window
+* Sliding Window
+* Sliding Window Counter
+* Token Bucket
+* Leaky Bucket
+* Adaptive Limiter
+
+All algorithms implement
+
+```
+RateLimiter
+```
+
+using the Strategy Pattern.
+
+---
+
+# Rate Limiter Package
+
+Contains
+
+* RateLimiter
+* RateLimiterContext
+* RateLimiterFactory
+* RateLimitInterceptor
+
+Responsibilities
+
+* Select Algorithms
+* Execute Algorithms
+* Switch Algorithms Dynamically
+
+---
+
+# Adaptive Package
+
+Contains
+
+* DecisionEngine
+* CpuMonitor
+* MemoryMonitor
+* LatencyMonitor
+* ThresholdManager
+* RequestAnalyzer
+* SystemLoadCalculator
+
+This package contains the primary research contribution.
+
+---
+
+# Adaptive Decision Engine Workflow
+
+1. Collect real-time metrics
+
+* CPU Usage
+* Memory Usage
+* JVM Heap
+* Active Threads
+* Response Time
+* Request Rate
+
+2. Analyze server health.
+
+3. Predict server load.
+
+4. Decide the best algorithm.
+
+5. Adjust request limits dynamically.
+
+6. Send updates to the dashboard.
+
+7. Store experiment results.
+
+---
+
+# Analytics Package
+
+Contains
+
+* ComparisonEngine
+* CpuAnalyzer
+* MemoryAnalyzer
+* LatencyAnalyzer
+* ThroughputAnalyzer
+* ReportGenerator
+
+Responsibilities
+
+* Compare algorithms
+* Generate statistics
+* Create charts
+* Prepare reports
+
+---
+
+# Simulation Package
+
+Contains
+
+* TrafficGenerator
+* SimulationManager
+* BurstTraffic
+* RandomTraffic
+* ConstantTraffic
+* DdosTraffic
+
+Responsibilities
+
+Generate realistic traffic patterns for testing.
+
+---
+
+# Redis Package
+
+Contains
+
+* RedisCounterService
+* RedisCacheService
+* RedisKeyManager
+
+Redis stores
+
+* Request Counters
+* Token Buckets
+* Sliding Windows
+* Cache
+* TTL Data
+
+---
+
+# Security Package
+
+Contains
+
+* SecurityConfig
+* JwtFilter
+* JwtService
+* CustomUserDetailsService
+* PasswordEncoderConfig
+* JwtAuthenticationEntryPoint
+
+Provides
+
+* JWT Authentication
+* Authorization
+* User Security
+
+---
+
+# WebSocket Package
+
+Contains
+
+* MetricsPublisher
+* RequestPublisher
+* NotificationPublisher
+
+Purpose
+
+Provide live dashboard updates.
+
+---
+
+# Scheduler
+
+Contains
+
+* MetricsScheduler
+
+Purpose
+
+Collect system metrics periodically.
+
+---
+
+# Research Package
+
+Contains
+
+* ExperimentRunner
+* ExperimentManager
+* MetricCollector
+* AlgorithmComparator
+* BenchmarkRunner
+* ResearchReportGenerator
+
+Responsibilities
+
+* Execute Experiments
+* Compare Algorithms
+* Generate Research Data
+* Export Results
+
+---
+
+# Model Package
+
+Contains
+
+* CurrentRateLimit
+* TrafficStatistics
+* SimulationResult
+* SystemHealth
+* AlgorithmStatistics
+
+These are helper models and are **not** database entities.
+
+---
+
+# Constant Package
+
+Contains
+
+* ApiConstants
+* ApplicationConstants
+* RedisConstants
+* SecurityConstants
+
+---
+
+# Enum Package
+
+Contains
+
+* AlgorithmType
+* AlertLevel
+* TrafficType
+* RequestStatus
+* SimulationStatus
+* UserRole
+
+---
+
+# Filter Package
+
+Contains
+
+* RateLimitFilter
+* RequestLoggingFilter
+* ResponseLoggingFilter
+
+---
+
+# Dashboard Modules
+
+The frontend dashboard will include:
+
+* Authentication
+* Dashboard
+* Live Request Monitor
+* Live System Metrics
+* Algorithm Laboratory
+* Adaptive Engine
+* Traffic Simulator
+* Performance Analytics
+* Research Module
+* Report Generator
+* Settings
+
+---
+
+# Dashboard Features
+
+* Live CPU Monitoring
+* Live Memory Monitoring
+* Live JVM Metrics
+* Live Request Flow
+* Token Bucket Visualization
+* Sliding Window Visualization
+* Algorithm Switching
+* Adaptive Decision Engine
+* Redis Monitoring
+* Request Logs
+* Alerts
+* Traffic Simulation
+* Performance Charts
+* Research Comparison
+* Automatic Report Generation
+
+---
+
+# Project Development Roadmap
+
+## Phase 1
+
+Project Configuration
+
+* Maven
+* application.yml
+* PostgreSQL/MySQL
+* Redis
+* Spring Security
+* JWT
+* Swagger/OpenAPI
+
+---
+
+## Phase 2
+
+Authentication Module
+
+* Register
+* Login
+* JWT
+* Roles
+
+---
+
+## Phase 3
+
+Redis Integration
+
+---
+
+## Phase 4
+
+Rate Limiting Algorithms
+
+* Fixed Window
+* Sliding Window
+* Sliding Counter
+* Token Bucket
+* Leaky Bucket
+
+---
+
+## Phase 5
+
+Dashboard APIs
+
+---
+
+## Phase 6
+
+Adaptive Decision Engine
+
+---
+
+## Phase 7
+
+Traffic Simulator
+
+---
+
+## Phase 8
+
+Analytics Module
+
+---
+
+## Phase 9
+
+Research Module
+
+---
+
+## Phase 10
+
+React Dashboard
+
+---
+
+# Coding Standards
+
+* Follow SOLID Principles.
+* Follow Clean Architecture.
+* Use Constructor Injection only.
+* Never use Field Injection.
+* Use DTOs between Controller and Service.
+* Never expose Entity classes directly.
+* Repository classes should only access the database.
+* Keep Redis operations inside the Redis package.
+* Controllers should never contain business logic.
+* Business logic belongs only in ServiceImpl.
+* Use Global Exception Handling.
+* Validate all request DTOs.
+* Use Strategy Pattern for Rate Limiting.
+* Keep algorithms independent.
+* Write reusable and modular code.
+* Avoid duplication.
+* Write production-quality code.
+* Every module should be independently testable.
+
+---
+
+# Expected Final Outcome
+
+The completed platform should allow users to:
+
+* Register and Login securely.
+* Select any rate-limiting algorithm.
+* Generate synthetic traffic.
+* Monitor CPU, Memory, JVM, and Latency in real time.
+* Observe live request processing.
+* Watch adaptive rate limiting decisions.
+* Compare multiple algorithms.
+* Visualize algorithm behavior.
+* Generate experiment reports.
+* Export research results.
+* Analyze server performance under different workloads.
+
+The completed application should function as a **professional API Rate Limiting Research Platform**, not as a simple Spring Boot CRUD application.
+
+---
+
+# Important Instructions for Future ChatGPT Sessions
+
+* Do **not** change the project architecture or package structure unless explicitly requested.
+* Continue development using the existing package structure.
+* Implement one module at a time.
+* Produce production-quality code.
+* Use proper exception handling, validation, logging, and clean coding practices.
+* Keep implementations modular and extensible.
+* Ensure all code aligns with the research objective of adaptive API rate limiting and performance analysis.
